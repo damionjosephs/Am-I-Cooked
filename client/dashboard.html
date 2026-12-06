@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <title>Your Career Dashboard — Am I Cooked?</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Am I Cooked? home">
+        <span class="brand-text">
+          <span class="brand-name">Am I Cooked?</span>
+          <span class="brand-sub">Skills dashboard</span>
+        </span>
+      </a>
+      <div class="header-roles" id="header-roles" aria-label="Target roles"></div>
+      <a class="btn" href="index.html#analyze" id="new-analysis-btn">
+        New analysis
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </header>
+  </div>
+
+  <nav class="dash-nav" id="dash-nav" aria-label="Dashboard sections" hidden>
+    <div class="container">
+      <ul class="topnav">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#roles">Role fit</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main" class="container dash-main">
+    <!-- Empty state (no analysis in this session) -->
+    <section class="panel empty-state" id="empty-state" hidden>
+      <div class="panel-head"><span>Dashboard</span><span class="panel-meta"><span class="status-dot"></span> No data</span></div>
+      <h1>No analysis yet</h1>
+      <p>Upload your resume and pick your target roles to generate a personalized skills dashboard. Results are kept only for this browser session.</p>
+      <a class="btn btn-primary" href="index.html#analyze">
+        Analyze my profile
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </section>
+
+    <div id="dashboard" hidden>
+      <!-- Overview -->
+      <section id="overview" class="bento dash-section" aria-labelledby="headline">
+        <article class="panel span-2 row-2 snapshot">
+          <div class="panel-head"><span>Snapshot</span><span class="panel-meta" id="overview-date"></span></div>
+          <h1 id="headline"></h1>
+          <p id="overview-text" class="overview-text"></p>
+          <div class="overview-roles" id="overview-roles" aria-label="Desired roles"></div>
+          <div class="panel-foot">
+            <ul class="rows" id="sources" aria-label="Sources analyzed"></ul>
+          </div>
+        </article>
+        <div class="contents" id="stats"></div>
+        <div class="notices span-all" id="notices"></div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="section dash-section" aria-labelledby="skills-title">
+        <div class="section-head">
+          <div>
+            <h2 id="skills-title">Skills overview</h2>
+            <p>What your profile demonstrates — and what your target roles commonly look for.</p>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="legend-line"></i>Direct evidence</span>
+            <span><i class="legend-line is-dashed"></i>AI inference</span>
+          </div>
+        </div>
+        <div class="bento-3" id="skills-grid"></div>
+      </section>
+
+      <!-- Role analysis -->
+      <section id="roles" class="section dash-section" aria-labelledby="roles-title">
+        <div class="section-head">
+          <div>
+            <h2 id="roles-title">Role fit</h2>
+            <p>How your current profile lines up with each role you're targeting.</p>
+          </div>
+        </div>
+        <div class="bento-2" id="roles-grid"></div>
+      </section>
+
+      <!-- Recommendations -->
+      <section id="recommendations" class="section dash-section" aria-labelledby="recs-title">
+        <div class="section-head">
+          <div>
+            <h2 id="recs-title">Recommended skills</h2>
+            <p>Prioritized by impact on your target roles, with resources to get started.</p>
+          </div>
+        </div>
+        <div class="bento-2" id="recs-list"></div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section dash-section" aria-labelledby="projects-title">
+        <div class="section-head">
+          <div>
+            <h2 id="projects-title">Portfolio projects</h2>
+            <p>Build these to demonstrate the skills you're missing — each maps to a gap above.</p>
+          </div>
+        </div>
+        <div class="bento-3 projects-grid" id="projects-grid"></div>
+      </section>
+
+      <!-- Roadmap -->
+      <section id="roadmap" class="section dash-section" aria-labelledby="roadmap-title">
+        <div class="section-head">
+          <div>
+            <h2 id="roadmap-title">Four-week roadmap</h2>
+            <p>Check off tasks as you go. Progress is saved for this browser session.</p>
+          </div>
+          <div class="roadmap-overall" id="roadmap-overall"></div>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+
+      <p class="disclaimer">AI-generated from the information you supplied. "Missing" means not demonstrated in your profile — not that you can't do it. Verify resources before relying on them.</p>
+    </div>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

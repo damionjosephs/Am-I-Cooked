@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Am I Cooked? analyzes your resume, GitHub and experience to find your skill gaps and build a personalized learning roadmap." />
+  <meta name="theme-color" content="#0b0b0b" />
+  <title>Am I Cooked? — Find your skill gaps and build your roadmap</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#analyze">Skip to the analysis form</a>
+
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Am I Cooked? home">
+        <span class="brand-text">
+          <span class="brand-name">Am I Cooked?</span>
+          <span class="brand-sub">Skills gap analyzer</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="topnav">
+          <li><a href="#analyze">Analyze</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#analyze">
+        Get started
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </header>
+
+    <main id="main" class="page">
+      <!-- Intro bento -->
+      <section class="bento" aria-label="Introduction">
+        <article class="panel span-3 hero-panel">
+          <div class="panel-head"><span>About</span><span class="panel-meta">Am I Cooked?</span></div>
+          <h1>Turn your experience into <span class="dim">your next opportunity.</span></h1>
+          <p class="lead">Discover your skill gaps, build the right projects, and create a personalized roadmap toward your dream developer role.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#analyze">
+              Analyze my profile
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="panel-foot">
+            <div class="privacy-note" id="privacy">
+              <span class="privacy-label">Privacy</span>
+              <p>Your resume text, pasted experience, roles and public GitHub details are sent to Google's Gemini AI to generate the analysis. The PDF is deleted right after processing; results live only in this browser tab.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel" id="how-it-works">
+          <div class="panel-head"><span>How it works</span><span class="panel-meta">4 steps</span></div>
+          <ol class="rows">
+            <li class="row"><span class="row-key">Step 01</span><div><div class="row-title">Upload your resume</div><div class="row-sub">PDF in, experience and skills out.</div></div></li>
+            <li class="row"><span class="row-key">Step 02</span><div><div class="row-title">Connect profiles</div><div class="row-sub">GitHub projects and pasted LinkedIn experience.</div></div></li>
+            <li class="row"><span class="row-key">Step 03</span><div><div class="row-title">Find your gaps</div><div class="row-sub">Strong, developing and missing skills, with evidence.</div></div></li>
+            <li class="row"><span class="row-key">Step 04</span><div><div class="row-title">Follow the roadmap</div><div class="row-sub">Resources, projects and a 4-week plan.</div></div></li>
+          </ol>
+        </article>
+
+        <article class="panel span-all" aria-label="Example output (illustration)">
+          <div class="panel-head"><span>Example output</span><span class="panel-meta">Backend Developer</span></div>
+          <div class="preview-grid" aria-hidden="true">
+            <div class="preview-group"><h4><i style="background: var(--green)"></i>Strong</h4><ul><li>JavaScript</li><li>Node.js</li><li>SQL</li></ul></div>
+            <div class="preview-group"><h4><i style="background: var(--blue)"></i>Developing</h4><ul><li>React</li><li>Python</li></ul></div>
+            <div class="preview-group"><h4><i style="background: var(--amber)"></i>Missing</h4><ul><li>Docker</li><li>Automated testing</li><li>CI/CD</li></ul></div>
+            <div class="preview-group"><h4><i style="background: var(--text-3)"></i>Roadmap</h4>
+              <div class="preview-weeks">
+                <div class="preview-week">Week 1<div class="bar"><span style="width: 100%"></span></div>100%</div>
+                <div class="preview-week">Week 2<div class="bar"><span style="width: 60%"></span></div>60%</div>
+                <div class="preview-week">Week 3<div class="bar"><span style="width: 20%"></span></div>20%</div>
+                <div class="preview-week">Week 4<div class="bar"><span style="width: 0%"></span></div>0%</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Analyze form -->
+      <section class="section" id="analyze" aria-labelledby="analyze-title">
+        <div class="section-head">
+          <div>
+            <h2 id="analyze-title">Analyze your profile</h2>
+            <p>Only your resume and one target role are required. More context means sharper recommendations.</p>
+          </div>
+        </div>
+
+        <form class="bento form-bento" id="analysis-form" novalidate>
+          <div class="alert alert-error" id="form-error" role="alert" tabindex="-1" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <div><div class="alert-title" id="form-error-title">Please fix the following</div><div id="form-error-body"></div></div>
+          </div>
+
+          <!-- Resume -->
+          <div class="panel span-2">
+            <div class="panel-head"><span>Resume</span><span class="panel-meta">Required · PDF ≤ 5 MB</span></div>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="resume" name="resume" accept="application/pdf,.pdf" aria-describedby="resume-help resume-error" />
+              <div class="circle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              </div>
+              <label class="dropzone-title" for="resume">Drop your resume here, or <span class="link">browse</span></label>
+              <span class="dropzone-sub" id="resume-help">Text-based PDFs work best (not scanned images)</span>
+            </div>
+            <div class="file-card" id="file-card" hidden>
+              <div class="circle-icon" aria-hidden="true">PDF</div>
+              <div class="file-card-info">
+                <div class="file-card-name" id="file-name"></div>
+                <div class="file-card-meta" id="file-meta"></div>
+              </div>
+              <div class="file-card-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="replace-file">Replace</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="remove-file" aria-label="Remove resume">Remove</button>
+              </div>
+            </div>
+            <div class="field-error" id="resume-error" role="alert"></div>
+          </div>
+
+          <!-- Roles -->
+          <div class="panel span-2">
+            <div class="panel-head"><span>Target roles</span><span class="panel-meta">Required · up to 5</span></div>
+            <label class="label" for="role-input">Add a role and press Enter</label>
+            <div class="chip-input">
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                <input class="input" type="text" id="role-input" placeholder="e.g. Backend Developer" maxlength="80" autocomplete="off" aria-describedby="roles-error" />
+              </div>
+              <button type="button" class="btn" id="add-role">Add</button>
+            </div>
+            <ul class="chips" id="role-chips" aria-label="Selected roles"></ul>
+            <div class="field-error" id="roles-error" role="alert"></div>
+            <div class="suggestions" id="role-suggestions">
+              <span class="suggestions-label">Suggestions</span>
+            </div>
+          </div>
+
+          <!-- Profiles -->
+          <div class="panel span-2">
+            <div class="panel-head"><span>Profiles</span><span class="panel-meta">Optional</span></div>
+            <div class="field">
+              <label class="label" for="githubUrl">GitHub profile URL</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
+                <input class="input" type="url" id="githubUrl" name="githubUrl" placeholder="https://github.com/username" autocomplete="url" inputmode="url" aria-describedby="githubUrl-error" />
+              </div>
+              <div class="field-error" id="githubUrl-error"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="linkedinUrl">LinkedIn profile URL</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 110-4.2 2.1 2.1 0 010 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+                <input class="input" type="url" id="linkedinUrl" name="linkedinUrl" placeholder="https://www.linkedin.com/in/username" autocomplete="url" inputmode="url" aria-describedby="linkedinUrl-error" />
+              </div>
+              <div class="field-error" id="linkedinUrl-error"></div>
+            </div>
+            <p class="hint" style="margin-top: 14px">We read public repository names, languages, topics and activity — never private repos or source code.</p>
+          </div>
+
+          <!-- LinkedIn experience -->
+          <div class="panel span-2">
+            <div class="panel-head"><label for="linkedinText">LinkedIn experience</label><span class="panel-meta" id="linkedinText-count">0 / 15,000</span></div>
+            <textarea class="textarea" id="linkedinText" name="linkedinText" maxlength="15000" placeholder="Paste your LinkedIn About and Experience sections here…" aria-describedby="linkedinText-hint linkedinText-error"></textarea>
+            <div class="hint" id="linkedinText-hint"><span>Optional. LinkedIn doesn't allow profile scraping, so paste anything you'd like included.</span></div>
+            <div class="field-error" id="linkedinText-error"></div>
+          </div>
+
+          <!-- Submit -->
+          <div class="panel span-all submit-panel">
+            <p>By analyzing, you agree that your profile information is sent to Google's Gemini AI service for processing. <a href="#privacy">Learn more</a></p>
+            <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+              <span>Analyze My Profile</span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loading-overlay" role="dialog" aria-modal="true" aria-labelledby="loading-title" hidden>
+    <div class="loading-card">
+      <div class="panel-head"><span>Analysis</span><span class="panel-meta">Elapsed <span id="loading-elapsed">0s</span> <span class="loading-spinner" aria-hidden="true"></span></span></div>
+      <h2 class="loading-title" id="loading-title">Analyzing your profile</h2>
+      <p class="loading-message" id="loading-message" role="status" aria-live="polite">Extracting your professional experience...</p>
+      <ol class="loading-steps" id="loading-steps"></ol>
+      <p class="loading-note">This usually takes 20–60 seconds. Keep this tab open.</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
